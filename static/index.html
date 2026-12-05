@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unhook: Spot the Hook</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- SOFT EDITORIAL GLOW (purely decorative) -->
+    <div class="ambient-glow" role="presentation" aria-hidden="true">
+      <div class="glow-blob glow-blush"></div>
+      <div class="glow-blob glow-lavender"></div>
+    </div>
+
+    <!-- TOP BAR -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Unhook</span>
+        </div>
+        <div class="header-actions">
+          <div class="lang-picker">
+            <label for="language-select" class="sr-only">Choose language</label>
+            <select id="language-select" class="lang-select" aria-label="Choose language">
+              <option value="en">English</option>
+              <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; (Hindi)</option>
+              <option value="kn">&#3221;&#3240;&#3277;&#3240;&#3233; (Kannada)</option>
+              <option value="ta">&#2980;&#2990;&#3007;&#2996;&#3021; (Tamil)</option>
+              <option value="te">&#3108;&#3142;&#3122;&#3137;&#3095;&#3137; (Telugu)</option>
+            </select>
+          </div>
+          <a href="/auth.html" id="auth-login-link" class="btn btn-secondary" data-i18n="login_btn">
+            Log in
+          </a>
+          <div id="auth-user-controls" class="auth-user-controls hidden">
+            <span id="auth-greeting" class="auth-greeting"></span>
+            <button type="button" id="auth-logout-btn" class="btn btn-secondary" data-i18n="logout_btn">
+              Log out
+            </button>
+          </div>
+          <button type="button" id="sos-open-btn" class="btn btn-secondary" data-i18n="sos_btn">
+            Already clicked or paid?
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-i18n="hero_eyebrow">Calm scam check &bull; Plain English</p>
+          <h1 class="hero-headline" id="hero-headline">Is this call a <em>scam</em>?</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Pause for ten seconds before you click, pay, or read out a code. Paste any worrying text,
+            WhatsApp message, or caller script to spot the pressure trick safely.
+          </p>
+        </div>
+
+        <!-- FLOATING EXAMPLE SCAM CARDS (3-4 rotated white cards) -->
+        <div class="example-cards-section" aria-label="Example scam messages">
+          <p class="example-cards-heading" data-i18n="examples_heading">Example scam messages (tap one to test):</p>
+          <div class="example-cards-row">
+            <button type="button" class="example-card card-1 sample-pill" data-sample="bank_kyc">
+              <div class="example-card-head">
+                <span class="avatar-circle av-sky" aria-hidden="true">BS</span>
+                <span class="example-label" data-i18n="card_bank_label">Bank SMS</span>
+              </div>
+              <p class="example-excerpt" data-i18n="card_bank_excerpt">&ldquo;Account blocked within 2 hours. Click link and enter debit PIN and OTP.&rdquo;</p>
+            </button>
+
+            <button type="button" class="example-card card-2 sample-pill" data-sample="digital_arrest">
+              <div class="example-card-head">
+                <span class="avatar-circle av-blush" aria-hidden="true">PC</span>
+                <span class="example-label" data-i18n="card_police_label">Police call</span>
+              </div>
+              <p class="example-excerpt" data-i18n="card_police_excerpt">&ldquo;Parcel seized at customs. You are under digital arrest. Do not tell anyone.&rdquo;</p>
+            </button>
+
+            <button type="button" class="example-card card-3 sample-pill" data-sample="parcel_sms">
+              <div class="example-card-head">
+                <span class="avatar-circle av-lavender" aria-hidden="true">PS</span>
+                <span class="example-label" data-i18n="card_parcel_label">Parcel SMS</span>
+              </div>
+              <p class="example-excerpt" data-i18n="card_parcel_excerpt">&ldquo;Courier held at customs. Pay Rs. 499 clearance fee within 30 minutes.&rdquo;</p>
+            </button>
+
+            <button type="button" class="example-card card-4 sample-pill" data-sample="fake_job">
+              <div class="example-card-head">
+                <span class="avatar-circle av-sage" aria-hidden="true">JO</span>
+                <span class="example-label" data-i18n="card_job_label">Job offer</span>
+              </div>
+              <p class="example-excerpt" data-i18n="card_job_excerpt">&ldquo;Selected with no interview. Pay Rs. 1,499 training fee via UPI to confirm.&rdquo;</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="main-nav" aria-label="Primary sections">
+      <div class="container nav-tabs" role="tablist">
+        <button type="button" class="nav-tab btn btn-secondary active" role="tab" aria-selected="true" data-tab="check" data-i18n="tab_check">
+          Check a message
+        </button>
+        <button type="button" class="nav-tab btn btn-secondary" role="tab" aria-selected="false" data-tab="practice" data-i18n="tab_practice">
+          Practice spotting hooks
+        </button>
+        <button type="button" class="nav-tab btn btn-secondary" role="tab" aria-selected="false" data-tab="radar" data-i18n="tab_radar">
+          Scam radar
+        </button>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <!-- TAB 1: CHECK A MESSAGE -->
+      <section id="tab-check" class="tab-panel active" role="tabpanel">
+        <!-- RESULTS AREA (Verdict and Do this now appear first) -->
+        <div id="result-section" class="result-section hidden" aria-live="polite">
+          <div id="verdict-banner" class="verdict-banner">
+            <div class="verdict-top">
+              <div class="verdict-meta-group">
+                <span id="risk-badge" class="risk-badge">HIGH RISK</span>
+                <span id="scam-type-pill" class="meta-pill">Scam Pattern</span>
+                <span id="source-pill" class="meta-pill">Hook Rules</span>
+              </div>
+              <button type="button" id="speak-btn" class="btn btn-secondary">
+                Listen to verdict
+              </button>
+            </div>
+
+            <h2 id="verdict-title" class="verdict-headline">High risk: likely a scam</h2>
+
+            <div class="score-meter-wrap">
+              <div class="score-meter-head">
+                <span>Hook signal score</span>
+                <strong id="score-bar-label">0 / 100</strong>
+              </div>
+              <div class="score-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="score-bar-fill" class="score-bar-fill"></div>
+              </div>
+            </div>
+
+            <p id="verdict-summary" class="verdict-summary"></p>
+            <p id="hook-warning-box" class="hook-warning-box"></p>
+          </div>
+
+          <!-- DO THIS NOW BOX (soft tinted by risk level) -->
+          <div id="do-this-box" class="do-this-box risk-tint-low">
+            <p class="do-this-label" data-i18n="do_this_now">Do this now</p>
+            <ol id="action-steps-list" class="action-steps"></ol>
+          </div>
+
+          <div class="result-grid">
+            <div class="editorial-card">
+              <h3 data-i18n="exact_words_heading">Exact hook words spotted</h3>
+              <p class="card-note" data-i18n="exact_words_note">Highlighted phrases show where the sender is trying to rush, scare, or trap you.</p>
+              <div id="highlighted-message" class="highlighted-message"></div>
+            </div>
+
+            <div class="editorial-card">
+              <h3 data-i18n="tactics_found_heading">Pressure tactics found</h3>
+              <div id="hooks-cards" class="hooks-cards"></div>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="editorial-card">
+              <h3 data-i18n="safe_reply_heading">Safe reply or hang-up script</h3>
+              <p id="safe-reply-text" class="script-box"></p>
+              <button type="button" id="copy-reply-btn" class="btn btn-secondary" data-i18n="copy_reply_btn">
+                Copy safe reply
+              </button>
+            </div>
+
+            <div class="editorial-card">
+              <h3 data-i18n="family_check_heading">Ask a family member to check</h3>
+              <pre id="family-share-text" class="family-box"></pre>
+              <button type="button" id="copy-family-btn" class="btn btn-secondary" data-i18n="copy_family_btn">
+                Copy message for family
+              </button>
+            </div>
+          </div>
+
+          <div class="editorial-card feedback-card">
+            <span data-i18n="feedback_prompt">Was this check clear and helpful?</span>
+            <div class="feedback-buttons">
+              <button type="button" id="fb-yes" class="btn btn-secondary" data-i18n="fb_yes">Yes, very clear</button>
+              <button type="button" id="fb-no" class="btn btn-secondary" data-i18n="fb_no">Still unsure</button>
+              <span id="fb-thanks" class="card-note hidden" data-i18n="fb_thanks">Thank you. Your feedback is saved.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INPUT PANEL -->
+        <div class="input-panel">
+          <div class="input-panel-top">
+            <div>
+              <h2 class="panel-title" data-i18n="input_title">Paste a message or caller script</h2>
+              <p class="card-note" data-i18n="input_note">Nothing is shared publicly. Check texts, job offers, or what someone said on a call.</p>
+            </div>
+            <button type="button" class="btn btn-secondary sample-pill" data-sample="safe_clinic" data-i18n="try_safe_btn">
+              Try a safe message
+            </button>
+          </div>
+
+          <form id="analyze-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="channel-select" data-i18n="label_channel">Where did this arrive?</label>
+                <select id="channel-select" name="channel">
+                  <option value="sms">SMS / Text message</option>
+                  <option value="whatsapp">WhatsApp / Chat</option>
+                  <option value="call">Phone or video call</option>
+                  <option value="job_offer">Job / Internship offer</option>
+                  <option value="email">Email</option>
+                  <option value="social">Social media</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="audience-select" data-i18n="label_audience">Who is checking?</label>
+                <select id="audience-select" name="audience">
+                  <option value="general">Anyone / General</option>
+                  <option value="elderly">Elderly parent / Senior</option>
+                  <option value="first_time">First-time smartphone user</option>
+                  <option value="student">Student</option>
+                  <option value="job_seeker">Job seeker</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message-input" data-i18n="label_message">Message text</label>
+              <textarea
+                id="message-input"
+                name="message"
+                rows="5"
+                maxlength="4000"
+                placeholder="Paste the SMS, WhatsApp text, or write what the caller told you..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="analyze-btn" class="btn btn-primary" data-i18n="check_btn">
+                Check this message
+              </button>
+              <button type="button" id="clear-btn" class="btn btn-secondary" data-i18n="clear_btn">
+                Clear
+              </button>
+              <span id="engine-status" class="engine-status">Checking status...</span>
+            </div>
+          </form>
+
+          <div id="analyze-error" class="alert-error hidden" role="alert"></div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS SECTION -->
+      <section id="how-it-works" class="hiw-section" aria-labelledby="hiw-heading">
+        <div class="hiw-header">
+          <h2 id="hiw-heading" class="hiw-heading">How Unhook <em>works</em></h2>
+          <p class="hiw-subtitle">Three steps, about 10 seconds. You never need to understand the scam yourself.</p>
+        </div>
+
+        <div class="hiw-timeline">
+          <div class="hiw-spine" aria-hidden="true">
+            <div class="hiw-spine-fill"></div>
+          </div>
+
+          <ol class="hiw-list">
+            <!-- Step 01 -->
+            <li class="hiw-step is-active" data-step="1">
+              <div class="hiw-text">
+                <h3 class="hiw-step-title">Paste what they said</h3>
+                <p class="hiw-step-body">Copy the text of a call, SMS, or WhatsApp message, or type what the caller told you. Nothing is sent anywhere except our checker.</p>
+              </div>
+
+              <div class="hiw-node" aria-hidden="true">
+                <span class="hiw-circle hiw-circle-1">01</span>
+              </div>
+
+              <div class="hiw-panel hiw-panel-lime" aria-hidden="true">
+                <div class="hiw-mock-card">
+                  <div class="hiw-mock-input-row">
+                    <span class="hiw-mock-input-text">This is CBI officer. Your SIM will be blocked...</span>
+                    <span class="hiw-mock-send" aria-hidden="true">&uarr;</span>
+                  </div>
+                  <div class="hiw-mock-pills">
+                    <span class="hiw-mock-pill">Paste</span>
+                    <span class="hiw-mock-pill">Type</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- Step 02 -->
+            <li class="hiw-step hiw-step-alt" data-step="2">
+              <div class="hiw-text">
+                <h3 class="hiw-step-title">We spot the pressure tactics</h3>
+                <p class="hiw-step-body">We look for urgency, fake authority, threats, secrecy, money requests, and OTP or PIN requests. Each one is explained in plain English.</p>
+              </div>
+
+              <div class="hiw-node" aria-hidden="true">
+                <span class="hiw-circle hiw-circle-2">02</span>
+              </div>
+
+              <div class="hiw-panel hiw-panel-pink" aria-hidden="true">
+                <div class="hiw-mock-card">
+                  <div class="hiw-tactic-pills">
+                    <span class="hiw-tactic-pill"><span class="hiw-dot dot-amber"></span>Urgency</span>
+                    <span class="hiw-tactic-pill"><span class="hiw-dot dot-red"></span>Fake authority</span>
+                    <span class="hiw-tactic-pill"><span class="hiw-dot dot-purple"></span>Asks for OTP</span>
+                  </div>
+                  <p class="hiw-mock-result">3 warning signs found</p>
+                </div>
+              </div>
+            </li>
+
+            <!-- Step 03 -->
+            <li class="hiw-step" data-step="3">
+              <div class="hiw-text">
+                <h3 class="hiw-step-title">Act before you pay</h3>
+                <p class="hiw-step-body">You get a clear verdict and one next step. For high risk, hang up and call the official number on your card or the agency's website.</p>
+              </div>
+
+              <div class="hiw-node" aria-hidden="true">
+                <span class="hiw-circle hiw-circle-3">03</span>
+              </div>
+
+              <div class="hiw-panel hiw-panel-lavender" aria-hidden="true">
+                <div class="hiw-mock-card">
+                  <span class="hiw-verdict-pill">HIGH RISK</span>
+                  <p class="hiw-mock-action-line">Do this now</p>
+                  <span class="hiw-disabled-btn">Call 1930 (cyber fraud helpline)</span>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRACTICE ARENA -->
+      <section id="tab-practice" class="tab-panel hidden" role="tabpanel">
+        <div class="editorial-card">
+          <div class="practice-header">
+            <div>
+              <h2>Practice spotting hooks</h2>
+              <p class="card-note">Try real-world scam and safe messages with zero risk.</p>
+            </div>
+            <div class="practice-score-box">
+              <span>Score:</span>
+              <strong id="practice-score-label">0 / 0</strong>
+            </div>
+          </div>
+
+          <div class="persona-filters" role="group" aria-label="Filter practice scenarios by user group">
+            <button type="button" class="btn btn-secondary filter-chip active" data-persona="all">All</button>
+            <button type="button" class="btn btn-secondary filter-chip" data-persona="elderly">Elderly parents</button>
+            <button type="button" class="btn btn-secondary filter-chip" data-persona="first_time">First-time users</button>
+            <button type="button" class="btn btn-secondary filter-chip" data-persona="student">Students</button>
+            <button type="button" class="btn btn-secondary filter-chip" data-persona="job_seeker">Job seekers</button>
+          </div>
+
+          <div id="practice-card" class="practice-stage">
+            <div class="practice-meta">
+              <span id="practice-title" class="meta-pill">Loading scenario...</span>
+              <span id="practice-channel" class="meta-pill">SMS</span>
+              <span id="practice-counter" class="card-note">1 of 1</span>
+            </div>
+
+            <blockquote id="practice-message" class="practice-message"></blockquote>
+
+            <div class="hook-checklist">
+              <p class="checklist-label">Optional: Which hook tactics do you spot?</p>
+              <div id="practice-hook-options" class="hook-options-grid"></div>
+            </div>
+
+            <div class="practice-actions">
+              <button type="button" id="guess-scam-btn" class="btn btn-primary">
+                Scam hook — Stop
+              </button>
+              <button type="button" id="guess-safe-btn" class="btn btn-secondary">
+                Looks safe
+              </button>
+              <button type="button" id="next-scenario-btn" class="btn btn-secondary">
+                Next example
+              </button>
+            </div>
+
+            <div id="practice-feedback" class="practice-feedback hidden" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SCAM RADAR -->
+      <section id="tab-radar" class="tab-panel hidden" role="tabpanel">
+        <div class="stats-grid">
+          <div class="editorial-card stat-card">
+            <span class="stat-label">Messages checked</span>
+            <strong id="stat-total" class="stat-value">0</strong>
+          </div>
+          <div class="editorial-card stat-card">
+            <span class="stat-label">Flagged as risky</span>
+            <strong id="stat-flagged" class="stat-value">0</strong>
+          </div>
+          <div class="editorial-card stat-card">
+            <span class="stat-label">Practice quiz correct</span>
+            <strong id="stat-practice" class="stat-value">0 / 0</strong>
+          </div>
+        </div>
+
+        <div class="editorial-card">
+          <div class="history-head">
+            <h3>Most common hooks spotted</h3>
+            <button type="button" id="refresh-radar-btn" class="btn btn-secondary">Refresh stats</button>
+          </div>
+          <div id="top-hooks-bars" class="bars-list"></div>
+        </div>
+      </section>
+
+      <!-- RECENT CHECKS HORIZONTAL SCROLL ROW -->
+      <section class="recent-checks-section" aria-labelledby="recent-checks-heading">
+        <div class="recent-checks-head">
+          <h2 id="recent-checks-heading" data-i18n="recent_checks_heading">Recent checks</h2>
+          <span class="card-note" data-i18n="recent_checks_scroll">Scroll sideways to review</span>
+        </div>
+        <div id="history-list" class="history-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- EMERGENCY SOS MODAL -->
+    <div id="sos-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="sos-title" data-i18n="sos_modal_title">Already clicked, shared, or paid?</h2>
+          <button type="button" id="sos-close-btn" class="btn btn-secondary" aria-label="Close help window" data-i18n="close_btn">Close</button>
+        </div>
+        <p class="card-note" data-i18n="sos_modal_intro">Take one calm breath and follow these steps right away:</p>
+        <ol class="sos-steps">
+          <li data-i18n="sos_step_1">Freeze your bank card &amp; UPI: Call the 24x7 fraud number on the back of your bank card immediately.</li>
+          <li data-i18n="sos_step_2">Call 1930 (cyber fraud helpline, India): Dial 1930 or report at cybercrime.gov.in. Outside India, contact your local police cyber unit.</li>
+          <li data-i18n="sos_step_3">Remove screen-sharing apps: If a caller asked you to install AnyDesk, TeamViewer, or QuickSupport, turn off internet and uninstall the app.</li>
+          <li data-i18n="sos_step_4">Change passwords &amp; PINs from a separate, safe device.</li>
+          <li data-i18n="sos_step_5">Tell a trusted family member: Sharing right away helps you protect your account faster.</li>
+        </ol>
+        <div class="modal-footer">
+          <button type="button" id="sos-done-btn" class="btn btn-primary" data-i18n="sos_done_btn">Got it — close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER WITH 1930 HELPLINE & READABLE OTP/PIN/CVV REMINDER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-helpline-row">
+          <a href="tel:1930" class="btn btn-primary btn-helpline" data-i18n="helpline_btn">
+            Call 1930 (cyber fraud helpline, India)
+          </a>
+        </div>
+        <p class="footer-reminder" data-i18n="footer_reminder">
+          Remember: Real banks and police never ask for your OTP, PIN, or CVV, and there is no such thing as &ldquo;digital arrest.&rdquo;
+        </p>
+        <p class="footer-disclaimer" data-i18n="footer_disclaimer">
+          Unhook helps you spot scam pressure tactics calmly before acting. Always confirm urgent requests directly with your bank or a family member.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

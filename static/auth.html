@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in or Sign up — Unhook</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell auth-shell">
+    <div class="ambient-glow" role="presentation" aria-hidden="true">
+      <div class="glow-blob glow-blush"></div>
+      <div class="glow-blob glow-lavender"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-lockup brand-link">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Unhook</span>
+        </a>
+        <div class="header-actions">
+          <a href="/" class="btn btn-secondary">Continue without an account</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container auth-main">
+      <div class="auth-split">
+        <!-- LEFT SIDE: WHITE FORM CARD (stays first on mobile) -->
+        <section class="auth-form-panel" aria-labelledby="auth-heading">
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button
+              type="button"
+              id="tab-btn-login"
+              class="btn btn-secondary auth-tab active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="auth-form"
+              data-mode="login"
+            >
+              Log in
+            </button>
+            <button
+              type="button"
+              id="tab-btn-signup"
+              class="btn btn-secondary auth-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="auth-form"
+              data-mode="signup"
+            >
+              Sign up
+            </button>
+          </div>
+
+          <h1 id="auth-heading" class="auth-heading">Welcome <em>back</em></h1>
+          <p id="auth-subtitle" class="card-note">Sign in to view your private message check history.</p>
+
+          <form id="auth-form" novalidate>
+            <div id="name-field-group" class="form-group hidden">
+              <label for="auth-name">Your name</label>
+              <input
+                type="text"
+                id="auth-name"
+                name="name"
+                maxlength="60"
+                autocomplete="name"
+                placeholder="e.g. Asha Rao"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="auth-email">Email address</label>
+              <input
+                type="email"
+                id="auth-email"
+                name="email"
+                maxlength="254"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="auth-password">Password</label>
+              <div class="password-row">
+                <input
+                  type="password"
+                  id="auth-password"
+                  name="password"
+                  minlength="8"
+                  maxlength="128"
+                  autocomplete="current-password"
+                  placeholder="At least 8 characters"
+                  required
+                />
+                <button
+                  type="button"
+                  id="toggle-password-btn"
+                  class="btn btn-secondary password-toggle-btn"
+                  aria-pressed="false"
+                >
+                  Show password
+                </button>
+              </div>
+            </div>
+
+            <div id="auth-error" class="alert-error hidden" role="alert" aria-live="polite"></div>
+
+            <div class="auth-submit-row">
+              <button type="submit" id="auth-submit-btn" class="btn btn-primary auth-submit-btn">
+                Log in
+              </button>
+            </div>
+          </form>
+
+          <p class="auth-guest-row">
+            <a href="/" class="auth-guest-link">Continue without an account</a>
+          </p>
+        </section>
+
+        <!-- RIGHT SIDE: OFF-WHITE PRIVACY PANEL WITH GLOW & SHIELD MASCOT -->
+        <aside class="auth-info-panel">
+          <div class="auth-info-glow" role="presentation" aria-hidden="true"></div>
+          <div class="auth-mascot-wrap" aria-hidden="true">
+            <svg class="auth-mascot-svg" viewBox="0 0 120 120" width="112" height="112" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 10L102 25V58C102 83 84 102.5 60 110C36 102.5 18 83 18 58V25L60 10Z" fill="#DFECE4" stroke="#1E2A24" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M60 20L92 31.5V57.5C92 77 78 92 60 98.5C42 92 28 77 28 57.5V31.5L60 20Z" fill="#FFFFFF" stroke="#1E2A24" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="47" cy="55" r="4.5" fill="#1E2A24"/>
+              <circle cx="73" cy="55" r="4.5" fill="#1E2A24"/>
+              <circle cx="39" cy="63" r="4" fill="#F6E1EB"/>
+              <circle cx="81" cy="63" r="4" fill="#F6E1EB"/>
+              <path d="M49 67C52.5 72.5 67.5 72.5 71 67" stroke="#1E2A24" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="auth-privacy-copy">
+            Your checks stay private. We store only a short preview of each message.
+          </p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/auth.js"></script>
+</body>
+</html>
